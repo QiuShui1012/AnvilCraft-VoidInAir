@@ -1,6 +1,5 @@
 package com.qiushui1012.mod.voidinair.data.recipe;
 
-import com.qiushui1012.mod.voidinair.AncVoidInAir;
 import com.qiushui1012.mod.voidinair.init.item.ViaItems;
 import dev.anvilcraft.lib.v2.registrum.providers.RegistrumRecipeProvider;
 import dev.anvilcraft.lib.v2.util.predicate.ItemIngredientPredicate;
@@ -22,7 +21,7 @@ public class SolidLiquidRecipeLoader {
             .requires(input)
             .result(result)
             .consume(consume)
-            .save(provider, AncVoidInAir.of("solid_liquid/").withSuffix(provider.safeName(result)));
+            .save(provider);
     }
 
     private static void water(RegistrumRecipeProvider provider, ItemLike input, ItemLike result) {
@@ -36,7 +35,7 @@ public class SolidLiquidRecipeLoader {
             .requires(ItemIngredientPredicate.of(input).build())
             .result(result)
             .consume(consume)
-            .save(provider, AncVoidInAir.of("solid_liquid/").withSuffix(provider.safeName(result)));
+            .save(provider);
     }
 
     @SuppressWarnings("SameParameterValue")

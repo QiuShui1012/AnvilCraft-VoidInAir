@@ -6,10 +6,8 @@
     "CatMixin",
     "GuardianAttackGoalMixin",
     "GuardianAttackSelectorMixin",
-    "NearestAttackableTargetGoalMixin",
     "PiglinAiMixin",
     "PiglinNeutralArmorEntityPredicateMixin",
-    "PowderSnowBlockMixin",
     "TargetingConditionsMixin"
   ],
   "client": [

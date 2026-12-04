@@ -7,8 +7,7 @@ import com.qiushui1012.mod.voidinair.init.ViaSoundEvents;
 import com.qiushui1012.mod.voidinair.init.block.ViaBlockEntities;
 import com.qiushui1012.mod.voidinair.init.block.ViaBlocks;
 import com.qiushui1012.mod.voidinair.init.block.ViaCriterionTriggers;
-import com.qiushui1012.mod.voidinair.init.item.ViaAmuletTypes;
-import com.qiushui1012.mod.voidinair.init.item.ViaCustomDataComponents;
+import com.qiushui1012.mod.voidinair.init.item.ViaAmulets;
 import com.qiushui1012.mod.voidinair.init.item.ViaItemGroup;
 import com.qiushui1012.mod.voidinair.init.item.ViaItems;
 import com.qiushui1012.mod.voidinair.init.loot.ViaLootItemConditions;
@@ -40,8 +39,7 @@ public class AncVoidInAir {
         ViaMenuTypes.init();
         ViaItems.init();
 
-        ViaAmuletTypes.register(modEventBus);
-        ViaCustomDataComponents.register(modEventBus);
+        ViaAmulets.register(modEventBus);
         ViaCriterionTriggers.register(modEventBus);
         ViaLootItemConditions.register(modEventBus);
         ViaSoundEvents.register(modEventBus);

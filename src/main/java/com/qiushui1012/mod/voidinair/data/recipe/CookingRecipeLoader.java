@@ -15,6 +15,6 @@ public class CookingRecipeLoader {
             .requires(ViaItemTags.PULP)
             .requires(ModItemTags.RESIN)
             .result(Items.SLIME_BALL, 4)
-            .save(provider, AncVoidInAir.of("fast_cooking/").withSuffix(provider.safeName(Items.SLIME_BALL)));
+            .saveWith(provider, AncVoidInAir.MOD_ID);
     }
 }

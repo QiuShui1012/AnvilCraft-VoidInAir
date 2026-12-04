@@ -11,6 +11,6 @@ public class StampingRecipeLoader {
         StampingRecipe.builder()
             .requires(ViaItemTags.PULP)
             .result(Items.PAPER, 1)
-            .save(provider, AncVoidInAir.of("stamping/").withSuffix(provider.safeName(Items.PAPER)));
+            .saveWith(provider, AncVoidInAir.MOD_ID);
     }
 }

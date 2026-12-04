@@ -39,7 +39,6 @@ public class ViaItemGroup extends DisplayItemsGenerator {
         this.plain(ViaBlocks.BLACK_SAND);
         this.plain(ViaItems.TOTEM_OF_VOID);
         this.plain(ViaItems.VOID_AMULET);
-        this.plain(ViaItems.SNOWFLAKE_AMULET);
         this.plain(ViaItems.BEEHIVE_AMULET);
         this.plain(ViaItems.GOLD_AMULET);
         this.plain(ViaItems.DOLPHIN_AMULET);

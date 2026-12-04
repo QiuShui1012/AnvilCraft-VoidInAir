@@ -23,6 +23,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.Block;
@@ -173,10 +174,25 @@ public class ViaBlocks {
             )
         ))
         .item((block, properties) -> new StandingAndWallBlockItem(block, ViaBlocks.BLACK_CAT_WALL_HEAD.get(), properties, Direction.DOWN))
-        .model((ctx, provider) -> provider.withExistingParent(
-            ctx.getName(),
-            ResourceLocation.withDefaultNamespace("item/template_skull")
-        ))
+        .model((ctx, provider) -> provider
+            .withExistingParent(ctx.getName(), ResourceLocation.withDefaultNamespace("item/template_skull"))
+            .transforms()
+            .transform(ItemDisplayContext.FIXED)
+            .rotation(0, 180, 0)
+            .translation(0, 5.5f, -3)
+            .scale(1.5f, 1.5f, 1.5f)
+            .end()
+            .transform(ItemDisplayContext.GROUND)
+            .translation(0, 3, 1.25f)
+            .scale(0.75f, 0.75f, 0.75f)
+            .end()
+            .transform(ItemDisplayContext.GUI)
+            .rotation(30, 45, 0)
+            .translation(2, 3.5f, 0)
+            .scale(1.25f, 1.25f, 1.25f)
+            .end()
+            .end()
+        )
         .build()
         .register();
     public static final BlockEntry<BlackCatWallHeadBlock> BLACK_CAT_WALL_HEAD = REGISTRUM

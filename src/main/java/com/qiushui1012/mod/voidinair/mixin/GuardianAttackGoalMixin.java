@@ -1,17 +1,19 @@
 package com.qiushui1012.mod.voidinair.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import com.qiushui1012.mod.voidinair.init.item.ViaAmulets;
+import com.qiushui1012.mod.voidinair.init.item.ViaAmuletEffectContextKeys;
 import dev.dubhe.anvilcraft.api.amulet.AmuletManager;
+import dev.dubhe.anvilcraft.api.amulet.ctx.AmuletEffectContext;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Guardian;
-import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.Optional;
 
 @Mixin(targets = "net.minecraft.world.entity.monster.Guardian$GuardianAttackGoal")
 public class GuardianAttackGoalMixin {
@@ -32,9 +34,13 @@ public class GuardianAttackGoalMixin {
         cancellable = true
     )
     private void checkRangeForDolphinAmulet(CallbackInfo ci, @Local(ordinal = 0) LivingEntity target) {
-        if (!(target instanceof Player player)) return;
-        if (!AmuletManager.get(player.registryAccess()).hasAmuletInInventory(player, ViaAmulets.DOLPHIN)) return;
-        if (player.distanceTo(this.guardian) >= (this.elder ? 5.0 : 3.0)) {
+        AmuletManager manager = AmuletManager.get(target.registryAccess());
+        AmuletEffectContext ctx = new AmuletEffectContext();
+        ctx.set(ViaAmuletEffectContextKeys.AFFECTING_ELDER, this.elder);
+        manager.trigger(target, ctx);
+        Optional<Double> range = ctx.get(ViaAmuletEffectContextKeys.GUARDIAN_RANGE);
+        if (range.isEmpty()) return;
+        if (target.distanceTo(this.guardian) >= range.get()) {
             this.guardian.setTarget(null);
             this.guardian.setActiveAttackTarget(0);
             ci.cancel();

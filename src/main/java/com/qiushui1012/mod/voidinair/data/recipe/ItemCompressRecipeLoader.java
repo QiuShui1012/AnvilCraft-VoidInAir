@@ -15,6 +15,6 @@ public class ItemCompressRecipeLoader {
             .requires(ViaItemTags.PULP, 2)
             .requires(ModItemTags.RESIN)
             .result(ModBlocks.PLYWOOD_BLOCK, 12)
-            .save(provider, AncVoidInAir.of("item_compress/").withSuffix(provider.safeName(ModBlocks.PLYWOOD_BLOCK)));
+            .saveWith(provider, AncVoidInAir.MOD_ID);
     }
 }

@@ -2,10 +2,13 @@
   "type": "anvilcraft:eight_to_one_smithing",
   "inputs": [
     {
-      "items": "voidinair:void_amulet"
+      "items": "anvilcraft:comrade_amulet"
     },
     {
-      "items": "voidinair:snowflake_amulet"
+      "items": "anvilcraft:feather_amulet"
+    },
+    {
+      "items": "voidinair:void_amulet"
     },
     {
       "items": "voidinair:beehive_amulet"
@@ -21,9 +24,6 @@
     },
     {
       "items": "voidinair:anvilcraft_amulet"
-    },
-    {
-      "items": "anvilcraft:comrade_amulet"
     }
   ],
   "material": {
@@ -31,10 +31,47 @@
   },
   "modifiers": [
     {
-      "type": "anvilcraft:copy_data",
+      "type": "anvilcraft:merge_data",
       "types": [
         {
-          "type": "voidinair:black_cat_amulet"
+          "type": "anvilcraft:normal_data_component",
+          "component": "anvilcraft:comrades",
+          "input": "input.0"
+        },
+        {
+          "type": "anvilcraft:normal_data_component",
+          "component": "anvilcraft:comrades",
+          "input": "input.1"
+        },
+        {
+          "type": "anvilcraft:normal_data_component",
+          "component": "anvilcraft:comrades",
+          "input": "input.2"
+        },
+        {
+          "type": "anvilcraft:normal_data_component",
+          "component": "anvilcraft:comrades",
+          "input": "input.3"
+        },
+        {
+          "type": "anvilcraft:normal_data_component",
+          "component": "anvilcraft:comrades",
+          "input": "input.4"
+        },
+        {
+          "type": "anvilcraft:normal_data_component",
+          "component": "anvilcraft:comrades",
+          "input": "input.5"
+        },
+        {
+          "type": "anvilcraft:normal_data_component",
+          "component": "anvilcraft:comrades",
+          "input": "input.6"
+        },
+        {
+          "type": "anvilcraft:normal_data_component",
+          "component": "anvilcraft:comrades",
+          "input": "input.7"
         }
       ]
     }

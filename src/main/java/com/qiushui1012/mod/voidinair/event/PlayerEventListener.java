@@ -1,12 +1,13 @@
 package com.qiushui1012.mod.voidinair.event;
 
 import com.qiushui1012.mod.voidinair.init.block.ViaBlocks;
+import com.qiushui1012.mod.voidinair.init.item.ViaAmuletEffectContextKeys;
 import com.qiushui1012.mod.voidinair.init.item.ViaAmulets;
-import com.qiushui1012.mod.voidinair.item.property.amulet.BlackCatAmulet;
 import dev.dubhe.anvilcraft.api.amulet.AmuletManager;
+import dev.dubhe.anvilcraft.api.amulet.ctx.AmuletEffectContext;
 import dev.dubhe.anvilcraft.init.item.ModComponents;
 import dev.dubhe.anvilcraft.init.item.ModItemTags;
-import dev.dubhe.anvilcraft.item.property.component.amulet.IAmulet;
+import dev.dubhe.anvilcraft.item.property.component.Comrades;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -21,13 +22,12 @@ public class PlayerEventListener {
     @SubscribeEvent
     public static void onPlayerUse(PlayerInteractEvent.RightClickItem event) {
         ItemStack stack = event.getItemStack();
-        if (stack.isEmpty() || !stack.has(ModComponents.AMULET)) return;
-
-        IAmulet amulet = stack.get(ModComponents.AMULET);
-        if (!(amulet instanceof BlackCatAmulet blackCat)) return;
-
-        BlackCatAmulet signed = blackCat.sign(event.getEntity());
-        if (blackCat == signed) {
+        if (stack.isEmpty() || !ViaAmulets.BLACK_CAT.getKey().equals(stack.get(ModComponents.AMULET))) {
+            return;
+        }
+        Comrades comrades = stack.getOrDefault(ModComponents.COMRADES, Comrades.EMPTY);
+        Comrades signed = comrades.sign(event.getEntity());
+        if (comrades.equals(signed)) {
             event.setCancellationResult(InteractionResult.FAIL);
             return;
         }
@@ -35,8 +35,8 @@ public class PlayerEventListener {
             event.setCancellationResult(InteractionResult.SUCCESS);
             return;
         }
-        stack.set(ModComponents.AMULET, signed);
-        event.setCancellationResult(InteractionResult.SUCCESS);
+        stack.set(ModComponents.COMRADES, signed);
+        event.setCancellationResult(InteractionResult.CONSUME);
     }
 
     @SubscribeEvent
@@ -52,7 +52,10 @@ public class PlayerEventListener {
     @SubscribeEvent
     public static void onEnderManAnger(EnderManAngerEvent event) {
         Player player = event.getPlayer();
-        if (AmuletManager.get(player.registryAccess()).hasAmuletInInventory(player, ViaAmulets.PUMPKIN)) {
+        AmuletManager manager = AmuletManager.get(player.registryAccess());
+        AmuletEffectContext ctx = new AmuletEffectContext();
+        manager.trigger(player, ctx);
+        if (ctx.getOrDefault(ViaAmuletEffectContextKeys.WEARING_PUMPKIN, false)) {
             event.setCanceled(true);
         }
     }

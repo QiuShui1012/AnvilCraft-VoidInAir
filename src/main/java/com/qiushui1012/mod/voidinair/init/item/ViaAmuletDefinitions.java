@@ -11,7 +11,6 @@ import net.minecraft.resources.ResourceKey;
 
 public class ViaAmuletDefinitions {
     public static final ResourceKey<IAmuletDefinition> VOID = ViaAmuletDefinitions.key("void");
-    public static final ResourceKey<IAmuletDefinition> SNOWFLAKE = ViaAmuletDefinitions.key("snowflake");
     public static final ResourceKey<IAmuletDefinition> BEEHIVE = ViaAmuletDefinitions.key("beehive");
     public static final ResourceKey<IAmuletDefinition> GOLD = ViaAmuletDefinitions.key("gold");
     public static final ResourceKey<IAmuletDefinition> DOLPHIN = ViaAmuletDefinitions.key("dolphin");
@@ -22,12 +21,6 @@ public class ViaAmuletDefinitions {
             ViaAmuletDefinitions.VOID,
             AmuletDefinition.builder(ViaItems.VOID_AMULET)
                 .obtain(ViaDamageTypeTags.VOID_AMULET_VALID)
-                .build()
-        );
-        ctx.register(
-            ViaAmuletDefinitions.SNOWFLAKE,
-            AmuletDefinition.builder(ViaItems.SNOWFLAKE_AMULET)
-                .obtain(ViaDamageTypeTags.SNOWFLAKE_AMULET_VALID)
                 .build()
         );
         ctx.register(

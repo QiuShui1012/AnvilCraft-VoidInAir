@@ -4,12 +4,13 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.qiushui1012.mod.voidinair.init.item.ViaAmulets;
+import com.qiushui1012.mod.voidinair.init.item.ViaAmuletEffectContextKeys;
 import dev.dubhe.anvilcraft.api.amulet.AmuletManager;
+import dev.dubhe.anvilcraft.api.amulet.ctx.AmuletEffectContext;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
+import net.minecraft.world.entity.monster.ElderGuardian;
 import net.minecraft.world.entity.monster.Guardian;
-import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -23,9 +24,12 @@ public class TargetingConditionsMixin {
         @Local(argsOnly = true, ordinal = 0) LivingEntity targeter,
         @Local(argsOnly = true, ordinal = 1) LivingEntity target
     ) {
-        if (!(target instanceof Player player)) return original;
-        if (!(targeter instanceof Guardian)) return original;
-        if (AmuletManager.get(player.registryAccess()).hasAmuletInInventory(player, ViaAmulets.DOLPHIN)) {
+        if (!(targeter instanceof Guardian guardian)) return original;
+        AmuletManager manager = AmuletManager.get(target.registryAccess());
+        AmuletEffectContext ctx = new AmuletEffectContext();
+        ctx.set(ViaAmuletEffectContextKeys.AFFECTING_ELDER, guardian instanceof ElderGuardian);
+        manager.trigger(target, ctx);
+        if (ctx.get(ViaAmuletEffectContextKeys.GUARDIAN_RANGE).isPresent()) {
             return original / 5.0;
         }
         return original;

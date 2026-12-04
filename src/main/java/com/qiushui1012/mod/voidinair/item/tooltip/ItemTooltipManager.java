@@ -30,12 +30,11 @@ public class ItemTooltipManager {
         NORMAL.put(ViaItems.TOTEM_OF_VOID.asItem(), "Triggers when falling into the Void");
         NORMAL.put(ViaItems.VOID_AMULET.asItem(), "Grants immunity of Void");
         NORMAL.put(ViaBlocks.VOID_FOUNTAIN.asItem(), "Similar to Mineral Fountain, but can only produce the result of Void Decay");
-        NORMAL.put(ViaItems.SNOWFLAKE_AMULET.asItem(), "Grants immunity of freeze and lets you to walk on the powder snow");
         NORMAL.put(ViaItems.BEEHIVE_AMULET.asItem(), "Grants immunity of bees and lets you to safely collect honeycombs and honey");
         NORMAL.put(ViaItems.GOLD_AMULET.asItem(), "Clothe you in golden armor in the eyes of the piglin");
         NORMAL.put(ViaItems.DOLPHIN_AMULET.asItem(), "Gives you Dolphin Grace III and making it less likely for the Guardians to notice");
         NORMAL.put(ViaItems.PUMPKIN_AMULET.asItem(), "Put on a virtual Carved Pumpkin for you");
-        NORMAL.put(ViaItems.ANVILCRAFT_AMULET.asItem(), "Includes all AnvilCraft's amulet effects (except Comrade Amulet)");
+        NORMAL.put(ViaItems.ANVILCRAFT_AMULET.asItem(), "Includes all AnvilCraft's amulet effects (except Comrade Amulet and Feather Amulet)");
         NORMAL.put(ViaItems.BLACK_CAT_AMULET.asItem(), "Includes all AnvilCraft's and Void in Air's amulet effects");
         NORMAL.put(ViaBlocks.RANDOM_TRANSMITTER.asItem(), "Random transmitting redstone pulses");
 
