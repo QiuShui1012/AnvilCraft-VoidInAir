@@ -5,8 +5,7 @@
     }
   },
   "display": {
-    "announce_to_chat": false,
-    "background": "anvilcraft:gui/misc/background/advancement",
+    "background": "anvilcraft:textures/gui/misc/background/advancement.png",
     "description": {
       "translate": "advancements.voidinair.root.description"
     },

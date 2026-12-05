@@ -5,15 +5,12 @@ import com.qiushui1012.mod.voidinair.advancement.criterion.VoidFountainCreateTri
 import com.qiushui1012.mod.voidinair.init.block.ViaBlocks;
 import com.qiushui1012.mod.voidinair.init.item.ViaItems;
 import dev.anvilcraft.lib.v2.registrum.providers.RegistrumAdvancementProvider;
-import dev.dubhe.anvilcraft.AnvilCraft;
 import dev.dubhe.anvilcraft.api.advancement.AdvancementLineHelper;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.AdvancementType;
+import dev.dubhe.anvilcraft.constant.SharedTextures;
 import net.minecraft.advancements.critereon.ConsumeItemTrigger;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 
 import java.util.Objects;
@@ -25,73 +22,28 @@ public class ViaAdvancementsHandler {
         HolderGetter<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
         AdvancementLineHelper mainLine = new AdvancementLineHelper(provider, AncVoidInAir.MOD_ID);
-        AdvancementHolder root = mainLine.next()
-            .display(
-                ViaBlocks.BLACK_CAT.asItem(),
-                Component.translatable("advancements.voidinair.root.title"),
-                Component.translatable("advancements.voidinair.root.description"),
-                AnvilCraft.of("gui/misc/background/advancement"),
-                AdvancementType.TASK,
-                false,
-                false,
-                false
-            )
+        mainLine.next()
+            .root(ViaBlocks.BLACK_CAT, SharedTextures.bg("misc", "advancement"))
             .playerFirstDetected("join")
             .save("root");
 
         AdvancementLineHelper voidLine = mainLine.createBranch();
-        AdvancementHolder voidTotem = voidLine.next()
-            .display(
-                ViaItems.TOTEM_OF_VOID,
-                Component.translatable("advancements.voidinair.void_totem.title"),
-                Component.translatable("advancements.voidinair.void_totem.description"),
-                null,
-                AdvancementType.TASK,
-                true,
-                true,
-                false
-            )
+        voidLine.next()
+            .task(ViaItems.TOTEM_OF_VOID, "void_totem")
             .hasItems("has_void_totem", ViaItems.TOTEM_OF_VOID)
             .save("void_totem");
-        AdvancementHolder voidTotemConsumed = voidLine.next()
-            .display(
-                ViaItems.TOTEM_OF_VOID,
-                Component.translatable("advancements.voidinair.void_totem_consumed.title"),
-                Component.translatable("advancements.voidinair.void_totem_consumed.description"),
-                null,
-                AdvancementType.TASK,
-                true,
-                true,
-                false
-            )
+        voidLine.next()
+            .task(ViaItems.TOTEM_OF_VOID, "void_totem_consumed")
             .addCriterion("consume_void_totem", ConsumeItemTrigger.TriggerInstance.usedItem(ViaItems.TOTEM_OF_VOID))
             .save("void_totem_consumed");
-        AdvancementHolder voidAmulet = voidLine.next()
-            .display(
-                ViaItems.VOID_AMULET,
-                Component.translatable("advancements.voidinair.void_amulet.title"),
-                Component.translatable("advancements.voidinair.void_amulet.description"),
-                null,
-                AdvancementType.TASK,
-                true,
-                true,
-                false
-            )
+        voidLine.next()
+            .task(ViaItems.VOID_AMULET, "void_amulet")
             .hasItems("has_void_amulet", ViaItems.VOID_AMULET)
             .save("void_amulet");
 
         AdvancementLineHelper fountainLine = mainLine.createBranch();
-        AdvancementHolder voidPoint = fountainLine.next()
-            .display(
-                ViaBlocks.VOID_FOUNTAIN,
-                Component.translatable("advancements.voidinair.void_point.title"),
-                Component.translatable("advancements.voidinair.void_point.description"),
-                null,
-                AdvancementType.TASK,
-                true,
-                true,
-                false
-            )
+        fountainLine.next()
+            .task(ViaBlocks.VOID_FOUNTAIN, "void_point")
             .addCriterion("create_void_fountain", VoidFountainCreateTrigger.TriggerInstance.create())
             .save("void_point");
     }
