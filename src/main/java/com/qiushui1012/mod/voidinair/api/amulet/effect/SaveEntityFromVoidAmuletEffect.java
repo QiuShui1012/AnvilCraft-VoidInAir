@@ -12,7 +12,7 @@ public record SaveEntityFromVoidAmuletEffect() implements IAmuletEffect {
 
     @Override
     public void trigger(LivingEntity entity, ItemStack amulet, AmuletEffectContext ctx) {
-        if (ctx.getOrDefault(ModAmuletEffectContextKeys.ENABLED, false)) return;
+        if (!ctx.getOrDefault(ModAmuletEffectContextKeys.ENABLED, false)) return;
         if (entity.getY() > entity.level().getMinBuildHeight()) return;
         TotemOfVoidHandler.saveEntityFromVoid(entity, null);
     }
